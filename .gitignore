@@ -1,8 +1,33 @@
+# Secrets & local config
 .env
 .env.*
-*.key
+*.env
 *.pem
-credentials*
-*secret*
+*.key
+*.p12
+*.keystore
+*.jks
+ngrok.yml
+
+# Runtime / personal data
+data/
+nm-data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Dependencies & build artifacts
 node_modules/
-*.muse-github-snapshot-sync.json
+.venv/
+.venv*/
+venv/
+__pycache__/
+.gradle/
+build/
+dist/
+.next/
+*.apk
+*.aab
+*.tar.gz
+*.zip

@@ -1,0 +1,1 @@
+/home/hatch/workspace/wanees-app/android/src/android/app/build/tmp/kotlin-classes/debugUnitTest:/home/hatch/workspace/wanees-app/android/src/android/app/build/generated/ksp/debugUnitTest/resources:/home/hatch/workspace/wanees-app/android/src/android/app/build/intermediates/javac/debugUnitTest/compileDebugUnitTestJavaWithJavac/classes

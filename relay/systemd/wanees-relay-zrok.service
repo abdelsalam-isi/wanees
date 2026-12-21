@@ -1,0 +1,13 @@
+[Unit]
+Description=Wanees relay zrok reserved share (stable public path)
+After=network.target wanees-relay.service wanees-zrok-reframe.service
+Wants=wanees-zrok-reframe.service
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /home/hatch/workspace/wanees-relay/zrok-setup/zrok-share.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

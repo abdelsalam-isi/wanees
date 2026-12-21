@@ -1,0 +1,6 @@
+{
+ "bg_service_sessions": "<plurals name=\"bg_service_sessions\">\n        <item quantity=\"one\">%d session</item>\n        <item quantity=\"other\">%d sessions</item>\n    </plurals>\n    ",
+ "chat_delete_from_here_dialog_body": "<plurals name=\"chat_delete_from_here_dialog_body\">\n        <item quantity=\"one\">This message and everything after it will be deleted. %d message in total. This cannot be undone.</item>\n        <item quantity=\"other\">This message and everything after it will be deleted. %d messages in total. This cannot be undone.</item>\n    </plurals>\n    ",
+ "model_picker_show_models": "<plurals name=\"model_picker_show_models\">\n        <item quantity=\"one\">Show %d model</item>\n        <item quantity=\"other\">Show %d models</item>\n    </plurals>\n    ",
+ "model_picker_models_count": "<plurals name=\"model_picker_models_count\">\n        <item quantity=\"one\">%d model</item>\n        <item quantity=\"other\">%d models</item>\n    </plurals>\n    "
+}

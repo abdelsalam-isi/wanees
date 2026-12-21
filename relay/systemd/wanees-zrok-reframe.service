@@ -1,0 +1,12 @@
+[Unit]
+Description=Wanees zrok API reframe proxy (egress-MITM keep-alive workaround)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/hatch/workspace/wanees-relay/zrok-setup/reframe-proxy.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

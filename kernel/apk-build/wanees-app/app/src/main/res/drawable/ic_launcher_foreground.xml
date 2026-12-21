@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gold "W" monogram on transparent background (adaptive icon foreground). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M22,32 L34,76 L44,48 L54,76 L64,48 L74,76 L86,32 L76,32 L69,60 L60,38 L54,60 L48,38 L39,60 L32,32 Z" />
+</vector>

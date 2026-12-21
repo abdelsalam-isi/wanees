@@ -1,50 +1,28 @@
-# ونيس — Wanees
+# Wanees (ونيس)
 
-**Arabic-first proactive AI assistant — the brain on the server, the phone as hands.**
+Arabic-first proactive AI assistant: a cloud brain with phone/tablet
+"hands" — the device app is a thin client, the intelligence and memory
+live on the server.
 
-Wanees is an Arabic-first personal AI assistant designed by **Abdelsalam Mohamed**
-(ISI): a cloud-only brain with the phone as a thin client (permissions, alarms,
-app launching, local context), B2B first with a free consumer tier. This repo is
-the backend kernel: registry, lifecycle, message bus, contracts and server shell.
+## Layout
 
-## Architecture principles
+| Folder | What it is |
+|---|---|
+| `kernel/` | Backend kernel: agent core, memory, hub, channels (WhatsApp Business API + Telegram doors), dashboard, contracts, tests and proofs. Contains `v1/`, `merge/` and `merge-next/` generations plus the TypeScript `kernel/` and `contracts/`. |
+| `app/` | Client app (Android/iOS/web), cloud console, harness, docs and tests. |
+| `relay/` | Relay service: supervisor/watchdog scripts, systemd units, tunnel setup (zrok/ngrok) and proof scripts. |
+| `tunnel/` | Collaboration/status notes for the tunnel bundles (archives and APKs are not committed). |
+| `tablet-robot/` | Wanees tablet-robot: plan, protocol, test checklist, native Android skeleton and web prototype. |
 
-1. **Merge model** — for every capability, take the strongest implementation;
-   never pick one winner project.
-2. **Clean modular code** — separate files talking through the kernel only,
-   never dumped into one file, never by direct import.
-3. **Modules talk ONLY through the kernel** — bus + registry + contracts;
-   a boundary only where a real one exists.
-4. **Take the mechanism, keep it in its own module** — MIT/Apache copy with
-   attribution; AGPL/GPL/FSL rebuild the mechanism, never copy the code.
-5. **Evidence first** — a capability counts only when live-proven.
-6. **Frontend is a shell, the kernel is the foundation** — engines run on
-   server/cloud, models come from outside APIs.
+## Configuration
 
-## What's here
+No secrets are committed. Copy the `config.env.example` /
+`config.example.toml` templates in each component to a local `.env` /
+config file and fill in your own provider keys, WhatsApp/Meta
+credentials and phone numbers. Runtime data, databases, logs and
+build artifacts are git-ignored.
 
-- `ARCHITECTURE.md` — vision, principles, component map.
-- `INTEGRATION-ARCHITECTURE.md` — how the pieces integrate.
-- `kernel/src/` — TypeScript kernel: `types`, `errors`, `bus`, `lifecycle`,
-  `registry`, `config`, `server`, `tools`, `quota`, `eventlog`, `ipc`,
-  `liveness`, `approval-gate`, `office-docs`.
-- `kernel/test/smoke.ts` — smoke test proving registration, duplicate/unknown
-  errors, start → running, one module reaching another through the bus only
-  (including request/response), stop → stopped. **PASS** on plain Node 24,
-  no build, no dependencies:
+## License
 
-  ```
-  node kernel/test/smoke.ts
-  ```
-
-- `contracts/` — 26 module contracts (planner, memory, scheduler, goals,
-  browser, skills, MCP client/server, connectors, voice, video-gen, image-gen,
-  pdf-gen, office-docs, phone, quota, i18n-rtl, speed, chat-ui, isolation,
-  orchestration, recovery, code-loop, finance, approval-gate, ideas).
-
-## Repo notes
-
-Curated public snapshot of the kernel and contracts. Runtime configuration,
-credentials, channel integrations (WhatsApp/Telegram), user data and deployment
-scripts are intentionally excluded — configuration is read from environment
-variables only.
+See `app/LICENSE` and the third-party notices in each component
+(`THIRD_PARTY_NOTICES.md`, `LICENSE-NOTICE.md`).

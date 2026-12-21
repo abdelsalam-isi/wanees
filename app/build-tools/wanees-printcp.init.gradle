@@ -1,0 +1,14 @@
+// Wanees: print the unit-test runtime classpath so tests can run in a
+// plain JVM (Gradle test workers cannot connect back in this VM).
+gradle.rootProject {
+    project(':app') {
+        tasks.register('printTestClasspath') {
+            doLast {
+                def t = tasks.named('testDebugUnitTest').get()
+                new File('/home/hatch/workspace/wanees-app/build-tools/test-classpath.txt').text = t.classpath.files.join(':')
+                new File('/home/hatch/workspace/wanees-app/build-tools/test-classes-dirs.txt').text = t.testClassesDirs.files.join(':')
+                println "classpath entries: ${t.classpath.files.size()}"
+            }
+        }
+    }
+}

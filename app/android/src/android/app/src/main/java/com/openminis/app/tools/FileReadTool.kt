@@ -1,0 +1,145 @@
+package com.openminis.app.tools
+
+import android.content.Context
+import com.openminis.app.data.model.AgentToolDefinition
+import com.openminis.app.data.model.AgentToolParam
+import io.github.nanomuse.cloud.CloudExecClient
+import io.github.nanomuse.sandbox.FeedSandboxScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
+
+object FileReadTool {
+    const val NAME = "file_read"
+
+    fun definition(): AgentToolDefinition = AgentToolDefinition(
+        name = NAME,
+        description = "Read a file from the Wanees server workspace filesystem. Faster than shell_execute for reading files — no shell overhead. Returns file content with metadata. Rejects binary files.",
+        parameters = mapOf(
+            "tool_title" to AgentToolParam("string", "A concise 5-10 word summary of what this tool call does, shown to the user (e.g. 'Read Python script contents', 'Check system configuration file'). Use the same language as the user."),
+            "path" to AgentToolParam("string", "Absolute Linux path to read (e.g. /var/minis/workspace/data.csv)"),
+            "offset" to AgentToolParam("integer", "1-based line number to start reading from (default: 1). Ignored when direction is 'tail'. If a previous read was truncated, its header ends with next_offset=N — pass that as offset to continue from where it stopped."),
+            "lines" to AgentToolParam("integer", "Maximum number of lines to return (default: all lines up to max_length)"),
+            "max_length" to AgentToolParam("integer", "Maximum character length of returned content (default: 15000)"),
+            "direction" to AgentToolParam("string", "Read direction: 'head' (from start, default) or 'tail' (from end of file)"),
+        ),
+        required = listOf("tool_title", "path"),
+        propertyOrdering = listOf("tool_title", "path", "offset", "lines", "direction", "max_length"),
+    )
+
+    fun execute(argsJson: String, sessionId: String, context: Context): ToolExecutionResult {
+        return try {
+            val args = JSONObject(argsJson)
+            val path = args.optString("path", "")
+            val toolTitle = args.optString("tool_title", NAME)
+            val offset = args.optInt("offset", 1).coerceAtLeast(1)
+            // T-FILEREAD-CAP: hard upper bound on returned content length.
+            // Pre-cap, the agent could ask for `max_length=1_000_000` and we
+            // would happily inline a 400 KB base64 image into a tool_result —
+            // which then renders as a single user-message bubble and locks
+            // up Compose's StaticLayout / LineBreaker for tens of seconds
+            // (see HangDetector report for session
+            // e84882d7-2087-47f8-9300-ff2c897fe0b4: 820 KB partsJson, 43 s
+            // hang in nComputeLineBreaks). Cap at 80 KB regardless of
+            // requested value; the truncation tail below tells the agent the
+            // full file size so it can paginate with offset/lines if needed.
+            // iOS mirrors this cap in AIChatViewModel.executeFileRead.
+            val MAX_LENGTH_HARD_CAP = 80_000
+            val maxLength = args.optInt("max_length", 15000).coerceAtMost(MAX_LENGTH_HARD_CAP)
+            val direction = args.optString("direction", "head")
+
+            if (path.isBlank()) {
+                return ToolExecutionResult("Error: 'path' is required", false, toolTitle = toolTitle)
+            }
+
+            // nanoMuse: refresh the tools-only mirror so file_read sees the latest app-owned like.
+            if (FeedSandboxScope.isReadOnlyPath(path)) FeedSandboxScope.refresh(context)
+
+            // nanoMuse: Slice 1.8 — the file lives on the Wanees server;
+            // the server returns the requested line window.
+            CloudExecClient.init(context)
+            val requestedLines = if (args.has("lines")) args.optInt("lines") else null
+            val read = try {
+                runBlocking(Dispatchers.IO) {
+                    CloudExecClient.read(path, sessionId, offset, requestedLines, direction, maxChars = 2_000_000)
+                }
+            } catch (e: CloudExecClient.CloudException) {
+                return ToolExecutionResult(cloudError(e, path), false, toolTitle = toolTitle)
+            }
+
+            val size = read.size
+            if (read.binary) {
+                return ToolExecutionResult(
+                    "[$path | $size bytes | binary file — cannot display contents]",
+                    true, toolTitle = toolTitle
+                )
+            }
+
+            val totalLines = read.totalLines
+            val showStart = read.showingStart
+            val showEnd = read.showingEnd
+            var content = read.content.orEmpty()
+
+            // [T-fileread-truncation-header] The header used to report the line
+            // range chosen BEFORE truncation, and said nothing about having
+            // truncated at all — only the body gained a trailing
+            // "... (truncated)". So a cut-off read still announced
+            // "showing 1-1324 of 1324", which the agent took as the whole file
+            // and never paged on.
+            //
+            // Recompute the range that actually survived and hand back the
+            // offset to resume from. Confined to the truncating branch; a read
+            // that fits is byte-identical to before.
+            var effectiveStart = showStart
+            var effectiveEnd = showEnd
+            var nextOffset: Int? = null
+            var wasTruncated = read.truncated
+            if (content.length > maxLength) {
+                wasTruncated = true
+                if (direction == "tail") {
+                    // tail asks for the END of the file; take() returned the
+                    // start of the tail window instead — the opposite.
+                    content = content.takeLast(maxLength)
+                    // Drop a leading partial line so the first line is whole.
+                    val firstNewline = content.indexOf('\n')
+                    if (firstNewline in 0 until content.length - 1) {
+                        content = content.substring(firstNewline + 1)
+                    }
+                    effectiveStart = effectiveEnd - content.count { it == '\n' }
+                    // No next_offset for tail: paging forward from the end of
+                    // the file is meaningless.
+                } else {
+                    content = content.take(maxLength)
+                    // Back off to the last complete line, so the next page does
+                    // not re-read or split a line.
+                    val lastNewline = content.lastIndexOf('\n')
+                    if (lastNewline > 0) content = content.substring(0, lastNewline)
+                    effectiveEnd = showStart + content.count { it == '\n' }
+                    if (effectiveEnd < totalLines) nextOffset = effectiveEnd + 1
+                }
+            }
+
+            var header = "[$path | $size bytes | $totalLines lines | " +
+                "showing $effectiveStart-$effectiveEnd of $totalLines"
+            if (wasTruncated) {
+                header += " | truncated at $maxLength chars"
+                // Named to match the tool's own `offset` parameter so the model
+                // can copy it straight into the next call.
+                header += if (nextOffset != null) ", next_offset=$nextOffset"
+                          else ", retry with a smaller lines value"
+            }
+            header += "]"
+            ToolExecutionResult("$header\n$content", true, toolTitle = toolTitle)
+        } catch (e: Exception) {
+            ToolExecutionResult("Error reading file: ${e.message}", false)
+        }
+    }
+
+    private fun cloudError(e: CloudExecClient.CloudException, path: String): String = when (e.code) {
+        "not_found" -> "Error: File not found: $path"
+        "is_directory", "not_a_directory" -> "Error: Path is a directory: $path"
+        "blocked" -> "Error: $path is protected and cannot be read"
+        "offline", "no_brain", "disconnected" -> "Error: the Wanees server is not reachable right now, so files cannot be read. Try again when the connection is back."
+        else -> "Error reading file: ${e.message}"
+    }
+}

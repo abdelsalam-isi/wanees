@@ -1,0 +1,8 @@
+{
+ "nm_star_tasks": "<plurals name=\"nm_star_tasks\">\n        <item quantity=\"one\">One task done. If nanoMuse helped, a star on GitHub tells the people building it that it did.</item>\n        <item quantity=\"other\">%1$d tasks done. If nanoMuse is useful, a star on GitHub helps the next person find it.</item>\n    </plurals>\n    ",
+ "nm_star_days_used": "<plurals name=\"nm_star_days_used\">\n        <item quantity=\"one\">A day with nanoMuse. If it helped, a star on GitHub helps the next person find it.</item>\n        <item quantity=\"other\">%1$d days with nanoMuse. If it has earned a place in your day, a star on GitHub helps the next person find it.</item>\n    </plurals>\n    ",
+ "nm_name_suggestions": "<string-array name=\"nm_name_suggestions\">\n        <item>Pip</item>\n        <item>Wren</item>\n        <item>Juno</item>\n        <item>Remy</item>\n        <item>Tilly</item>\n        <item>Milo</item>\n        <item>Sol</item>\n        <item>Fig</item>\n    </string-array>\n\n    \n    ",
+ "nm_goal_every_hours": "<plurals name=\"nm_goal_every_hours\">\n        <item quantity=\"one\">Checks every hour</item>\n        <item quantity=\"other\">Checks every %d hours</item>\n    </plurals>\n    ",
+ "nm_weekdays": "<string-array name=\"nm_weekdays\">\n        <item>Monday</item><item>Tuesday</item><item>Wednesday</item><item>Thursday</item><item>Friday</item><item>Saturday</item><item>Sunday</item>\n    </string-array>\n    ",
+ "nm_hub_service_devices": "<plurals name=\"nm_hub_service_devices\">\n        <item quantity=\"one\">%d device online</item>\n        <item quantity=\"other\">%d devices online</item>\n    </plurals>\n    "
+}

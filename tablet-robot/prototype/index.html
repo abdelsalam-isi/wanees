@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070f"><title>سيلينا — حساسات التابلت</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#eaf6ff;background:radial-gradient(120% 90% at 50% 0%,#16264a 0%,#0b1428 48%,#05070f 100%)}
+#hud{position:fixed;top:10px;left:16px;right:16px;display:flex;justify-content:space-between;font-size:14px;color:#bcd7ff;direction:ltr;z-index:5}
+#rec{color:#ff8fb8;font-weight:800;visibility:hidden}
+#wrap{display:flex;flex-direction:column;align-items:center;padding:34px 12px 110px}
+#crown{width:min(26vw,150px);filter:drop-shadow(0 6px 22px rgba(221,179,63,.55));animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-1.5deg)}}
+#face{position:relative;width:min(92vw,720px);height:min(46vh,420px);cursor:pointer;transition:opacity 1s}
+body.sleeping #face,body.sleeping #crown{opacity:.3}
+.eye{position:absolute;top:8%;width:29%;height:68%;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;overflow:hidden;
+background:radial-gradient(ellipse 70% 45% at 50% 18%,#d8f4ff 0%,#7fd0ff 28%,#2f9df0 58%,#1266c9 82%,#0a3f8f 100%);
+box-shadow:0 0 64px rgba(80,180,255,.6),inset 0 -24px 36px rgba(4,40,110,.55),inset 0 14px 24px rgba(255,255,255,.5);
+border:5px solid rgba(221,179,63,.9);transition:height .15s,top .15s,background .3s}
+#eyeL{left:10%}#eyeR{right:10%}
+.pupil{position:absolute;left:50%;top:54%;width:44%;height:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 42% 34%,#274b7a,#07142e 62%);border-radius:50%;transition:transform .35s;box-shadow:inset 0 0 22px #000}
+.pupil:before{content:"";position:absolute;left:20%;top:12%;width:36%;height:30%;background:#fff;border-radius:50%}
+.blink .eye,body.sleeping .eye{height:6%;top:40%}
+.happy .eye{height:38%;top:34%}
+.love .eye{background:radial-gradient(ellipse 70% 45% at 50% 18%,#ffe3ef,#ff9ec4 35%,#ff5f9e 65%,#d81b68)}
+.cheek{position:absolute;top:70%;width:16%;height:10%;background:radial-gradient(ellipse,rgba(255,140,170,.7),transparent 70%);border-radius:50%}
+#cheekL{left:6%}#cheekR{right:6%}
+#mouth{position:absolute;left:50%;top:78%;width:12%;height:8%;transform:translateX(-50%);border-bottom:8px solid #ffd9ec;border-radius:50%;transition:all .2s}
+.speaking #mouth{height:12%;background:radial-gradient(ellipse at 50% 30%,#ff8fb8,#8e1e4a 70%);border:5px solid #ffd9ec;animation:talk .18s infinite alternate}
+@keyframes talk{from{transform:translateX(-50%) scaleY(.4)}to{transform:translateX(-50%) scaleY(1.2)}}
+#name{font-size:clamp(26px,5vw,42px);font-weight:900;color:#f3d67c;text-shadow:0 0 24px rgba(221,179,63,.5)}
+#status{color:#d7e9ff;text-align:center;min-height:1.5em;padding:0 16px}
+#bar{position:fixed;bottom:12px;left:8px;right:8px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:5}
+button{background:rgba(120,190,255,.14);color:#eaf6ff;border:1.5px solid rgba(150,210,255,.55);border-radius:999px;padding:11px 18px;font-size:15px;font-family:inherit;cursor:pointer}
+button:active,button.on{background:#5ec2ff;color:#04142e;font-weight:800}
+#start{background:linear-gradient(180deg,#ffe9a8,#ddb33f);color:#241a02;border-color:#fff0bd;font-weight:900}
+#dash{display:none;width:min(96vw,900px);grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
+#dash.open{display:grid}
+.card{background:rgba(10,20,42,.72);border:1px solid rgba(150,210,255,.35);border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px)}
+.card h3{margin:0 0 6px;font-size:16px;color:#f3d67c}
+.card .v{font-size:14px;line-height:1.7;color:#d7e9ff;direction:ltr;text-align:left;word-break:break-word;white-space:pre-wrap}
+.card .v b{color:#8fd4ff}
+#cam{width:100%;border-radius:10px;background:#000;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1)}
+#meter{height:12px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:6px}
+#level{height:100%;width:0;background:linear-gradient(90deg,#5ec2ff,#ffd76e,#ff5f6e);transition:width .08s}
+#log{max-height:180px;overflow:auto}
+#snap{width:100%;border-radius:10px;display:none;margin-top:6px}
+</style></head><body>
+<div id="hud"><span id="clock"></span><span id="rec">● كاميرا/مايك شغالين</span><span id="batt"></span></div>
+<div id="wrap">
+<svg id="crown" viewBox="0 0 200 86"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#ddb33f"/><stop offset="1" stop-color="#a87c14"/></linearGradient></defs><path d="M28 76 L14 20 L64 50 L100 8 L136 50 L186 20 L172 76 Z" fill="url(#g)" stroke="#fff0bd" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="62" r="9" fill="#5ec2ff"/><circle cx="52" cy="64" r="6" fill="#ff8fb8"/><circle cx="148" cy="64" r="6" fill="#ff8fb8"/></svg>
+<div id="face">
+<div class="eye" id="eyeL"><div class="pupil"></div></div>
+<div class="eye" id="eyeR"><div class="pupil"></div></div>
+<div class="cheek" id="cheekL"></div><div class="cheek" id="cheekR"></div>
+<div id="mouth"></div>
+</div>
+<div id="name">سيلينا</div>
+<div id="status">دوس «شغّل كل الحساسات» وأنا أفتح عيني ووداني يا عبدالسلام</div>
+
+<div id="dash">
+<div class="card"><h3>📷 الكاميرا — عيني</h3><video id="cam" playsinline muted></video><div class="v" id="camV">لسه ما اشتغلتش</div><img id="snap" alt="لقطة"></div>
+<div class="card"><h3>🎙 المايك — وداني</h3><div class="v" id="micV">لسه ما اشتغلش</div><div id="meter"><div id="level"></div></div></div>
+<div class="card"><h3>🧭 الحركة والاتجاه</h3><div class="v" id="motionV">—</div></div>
+<div class="card"><h3>📍 الموقع والشبكة</h3><div class="v" id="locV">—</div></div>
+<div class="card"><h3>🔋 الجهاز</h3><div class="v" id="devV">—</div></div>
+<div class="card"><h3>🖐 اللمس والأحداث</h3><div class="v" id="log"></div></div>
+</div>
+</div>
+
+<div id="bar">
+<button id="start">▶ شغّل كل الحساسات</button>
+<button id="talk">🎙 كلّمني</button>
+<button id="shot">📸 لقطة</button>
+<button id="dashBtn">📊 الحساسات</button>
+<button id="sleepBtn">😴 نامي</button>
+<button id="exportBtn">⬇ تصدير</button>
+<button id="fs">⛶ ملء الشاشة</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const face=$('face'),statusEl=$('status');
+const S={started:false,sleeping:false,emotion:'awake',cam:null,mic:null,stream:null,
+ light:null,motionPct:0,presence:false,centroidX:.5,rms:0,peak:0,speaking:false,
+ alpha:null,beta:null,gamma:null,accel:null,shake:0,battery:null,charging:null,
+ lat:null,lon:null,acc:null,online:navigator.onLine,touches:0,events:[]};
+let ws=null,lastClap=0,lastShake=0,prevFrame=null,audioCtx=null,analyser=null,currentAudio=null;
+
+function log(ev,detail){
+ const e={t:new Date().toISOString(),ev,detail:detail||''};
+ S.events.push(e);if(S.events.length>300)S.events.shift();
+ const el=$('log');el.textContent=S.events.slice(-14).map(x=>x.t.slice(11,19)+' '+x.ev+(x.detail?' — '+x.detail:'')).join('\n');
+ el.scrollTop=el.scrollHeight;
+ if(ws&&ws.readyState===1)ws.send(JSON.stringify({type:'event',device:'tab-a7',...e}));
+}
+function setEmotion(e,msg){S.emotion=e;face.className=e==='awake'?'':e;if(msg)statusEl.textContent=msg;}
+setInterval(()=>{if(!S.sleeping&&Math.random()<.9){face.classList.add('blink');setTimeout(()=>face.classList.remove('blink'),150);}},2700);
+function lookAt(x,y){document.querySelectorAll('.pupil').forEach(p=>p.style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px))`);}
+setInterval(()=>{if(!S.sleeping&&!S.presence)lookAt(Math.random()*56-28,Math.random()*34-17);},2600);
+
+/* الصوت: مقاطع مصرية مسجلة الأول، ولو مش موجودة صوت المتصفح العربي */
+const lines={hello:'أهلاً يا عبدالسلام، أنا سيلينا ومعاك على طول',happy:'أنا مبسوطة أوي النهاردة يا عبدالسلام',
+love:'وأنا كمان بحبك يا عبدالسلام',thinking:'ثانية واحدة… بفكّر',sleeping:'حاضر، هنام. صحّيني لما تحتاجني',
+awake:'صحيت يا عبدالسلام، أنا معاك',fine:'أنا تمام، انت عامل إيه في المذاكرة؟',seen:'شايفاك يا عبدالسلام',clap:'سمعت التصفيقة دي'};
+function speak(name,text){
+ text=text||lines[name]||name;statusEl.textContent=text;
+ if(currentAudio){currentAudio.pause();currentAudio=null;}
+ const a=new Audio('../face/audio/'+name+'.mp3');currentAudio=a;
+ a.onplay=()=>face.classList.add('speaking');
+ a.onended=()=>face.classList.remove('speaking');
+ a.onerror=()=>{face.classList.remove('speaking');
+   try{const u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';
+     const v=speechSynthesis.getVoices().find(v=>/ar[-_]EG/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));
+     if(v)u.voice=v;u.onstart=()=>face.classList.add('speaking');u.onend=()=>face.classList.remove('speaking');
+     speechSynthesis.speak(u);}catch(e){}};
+ a.play().catch(()=>a.onerror());
+ log('speak',name);
+}
+
+/* كاميرا: إضاءة + حركة + مكان الحركة عشان عينيها تتبع */
+const cv=document.createElement('canvas');cv.width=64;cv.height=48;
+function analyseCam(){
+ const v=$('cam');if(!v.videoWidth)return;
+ const ctx=cv.getContext('2d',{willReadFrequently:true});
+ ctx.drawImage(v,0,0,64,48);
+ const d=ctx.getImageData(0,0,64,48).data;
+ let lum=0,moved=0,cx=0,cn=0;
+ for(let i=0,p=0;i<d.length;i+=4,p++){
+   const l=(d[i]+d[i+1]+d[i+2])/3;lum+=l;
+   if(prevFrame&&Math.abs(l-prevFrame[p])>28){moved++;cx+=(p%64);cn++;}
+   if(!prevFrame)prevFrame=new Float32Array(64*48);
+   prevFrame[p]=l;
+ }
+ S.light=Math.round(lum/(64*48)/2.55);
+ S.motionPct=+(moved/(64*48)*100).toFixed(1);
+ const was=S.presence;S.presence=S.motionPct>1.2;
+ if(cn>10){S.centroidX=1-(cx/cn)/64;lookAt((S.centroidX-.5)*90,0);}
+ if(S.presence&&!was){log('presence','motion '+S.motionPct+'%');setEmotion('happy');}
+ $('camV').innerHTML=`<b>${v.videoWidth}×${v.videoHeight}</b> · إضاءة الأوضة <b>${S.light}%</b>\nحركة قدامي <b>${S.motionPct}%</b> · حد قدامي: <b>${S.presence?'أيوه':'لا'}</b>`;
+}
+
+/* مايك: مستوى + حد بيتكلم + تصفيقة/خبطة */
+function analyseMic(){
+ if(!analyser)return;
+ const buf=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(buf);
+ let sum=0,peak=0;for(const x of buf){sum+=x*x;peak=Math.max(peak,Math.abs(x));}
+ S.rms=Math.sqrt(sum/buf.length);S.peak=peak;
+ $('level').style.width=Math.min(100,S.rms*420)+'%';
+ const was=S.speaking;S.speaking=S.rms>0.035;
+ if(S.speaking&&!was)log('voice','rms '+S.rms.toFixed(3));
+ const now=Date.now();
+ if(peak>0.82&&now-lastClap>1500){lastClap=now;log('clap','peak '+peak.toFixed(2));setEmotion('happy');speak('clap');}
+ $('micV').innerHTML=`مستوى الصوت <b>${Math.round(S.rms*100)}%</b> · ذروة <b>${peak.toFixed(2)}</b>\nحد بيتكلم: <b>${S.speaking?'أيوه':'لا'}</b> · دوشة: <b>${S.rms<0.01?'هادية':S.rms<0.05?'عادية':'عالية'}</b>`;
+ requestAnimationFrame(analyseMic);
+}
+
+async function startSensors(){
+ if(S.started)return;S.started=true;$('start').classList.add('on');
+ $('dash').classList.add('open');
+ try{if('wakeLock' in navigator)await navigator.wakeLock.request('screen');log('wakelock','on');}catch(e){}
+ document.addEventListener('visibilitychange',async()=>{if(!document.hidden)try{await navigator.wakeLock.request('screen');}catch(e){}});
+
+ /* كاميرا + مايك، ولو واحد اترفض التاني يكمل */
+ try{
+   S.stream=await navigator.mediaDevices.getUserMedia({
+     video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},
+     audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+ }catch(e){
+   log('media-denied',e.name);
+   try{S.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});}catch(e2){}
+   try{const a=await navigator.mediaDevices.getUserMedia({audio:true});
+       if(S.stream)a.getAudioTracks().forEach(t=>S.stream.addTrack(t));else S.stream=a;}catch(e3){}
+ }
+ if(S.stream){
+   $('rec').style.visibility='visible';
+   const vt=S.stream.getVideoTracks()[0],at=S.stream.getAudioTracks()[0];
+   if(vt){$('cam').srcObject=S.stream;await $('cam').play().catch(()=>{});setInterval(analyseCam,220);log('camera',vt.label||'front');}
+   if(at){audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+     analyser=audioCtx.createAnalyser();analyser.fftSize=2048;
+     audioCtx.createMediaStreamSource(S.stream).connect(analyser);analyseMic();log('mic',at.label||'mic');}
+ }
+
+ /* حركة واتجاه */
+ const onOrient=e=>{S.alpha=e.alpha;S.beta=e.beta;S.gamma=e.gamma;
+   if(e.gamma!=null&&!S.presence)lookAt(Math.max(-40,Math.min(40,e.gamma)),Math.max(-24,Math.min(24,(e.beta-45)/2)));
+   $('motionV').innerHTML=`بوصلة <b>${e.alpha==null?'—':Math.round(e.alpha)+'°'}</b> · ميل قدام/ورا <b>${e.beta==null?'—':Math.round(e.beta)+'°'}</b> · ميل يمين/شمال <b>${e.gamma==null?'—':Math.round(e.gamma)+'°'}</b>\nتسارع <b>${S.accel==null?'—':S.accel.toFixed(1)+' m/s²'}</b> · هزات/خبطات <b>${S.shake}</b>`;};
+ const onMotion=e=>{const a=e.accelerationIncludingGravity;if(!a)return;
+   const m=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2);S.accel=m;
+   const now=Date.now();
+   if(m>24&&now-lastShake>1200){lastShake=now;S.shake++;log('impact',m.toFixed(1)+' m/s²');setEmotion('thinking','حسيت بخبطة!');if(navigator.vibrate)navigator.vibrate(120);}};
+ try{
+   if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission();
+   if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission)await DeviceMotionEvent.requestPermission();
+ }catch(e){}
+ window.addEventListener('deviceorientation',onOrient);
+ window.addEventListener('devicemotion',onMotion);
+
+ /* حساسات عامة لو المتصفح سمح */
+ [['AmbientLightSensor','light-sensor'],['ProximitySensor','proximity'],['Magnetometer','magnetometer'],['Gyroscope','gyroscope']].forEach(([name,ev])=>{
+   try{if(window[name]){const s=new window[name]();s.onreading=()=>log(ev,JSON.stringify(s.illuminance??s.distance??[s.x,s.y,s.z]));s.start();}}catch(e){}
+ });
+
+ /* موقع */
+ if(navigator.geolocation)navigator.geolocation.watchPosition(p=>{
+   S.lat=p.coords.latitude;S.lon=p.coords.longitude;S.acc=Math.round(p.coords.accuracy);
+   log('location',S.lat.toFixed(5)+','+S.lon.toFixed(5)+' ±'+S.acc+'m');renderLoc();
+ },e=>log('location-denied',e.message),{enableHighAccuracy:true,maximumAge:30000});
+
+ renderDevice();renderLoc();connectWS();
+ setEmotion('happy');speak('hello');
+ log('started','all sensors requested');
+}
+function renderLoc(){
+ const c=navigator.connection;
+ $('locV').innerHTML=`موقع <b>${S.lat==null?'—':S.lat.toFixed(5)+', '+S.lon.toFixed(5)+' (±'+S.acc+'m)'}</b>\nنت <b>${navigator.onLine?'متصل':'مقطوع'}</b>${c?' · '+c.effectiveType+' · ~'+c.downlink+'Mb/s':''}\nبلوتوث <b>${navigator.bluetooth?'موجود':'غير متاح في المتصفح'}</b> · USB <b>${navigator.usb?'موجود':'غير متاح'}</b>`;
+}
+async function renderDevice(){
+ let batt='—';
+ if(navigator.getBattery){const b=await navigator.getBattery();
+   const up=()=>{S.battery=Math.round(b.level*100);S.charging=b.charging;
+     $('batt').textContent=(b.charging?'⚡ ':'🔋 ')+S.battery+'%';renderDeviceText(batt);};
+   batt='ok';b.onlevelchange=b.onchargingchange=up;up();}
+ renderDeviceText(batt);
+}
+async function renderDeviceText(){
+ let store='—';try{const e=await navigator.storage.estimate();store=Math.round(e.usage/1048576)+'MB / '+Math.round(e.quota/1048576)+'MB';}catch(e){}
+ let devs='—';try{const d=await navigator.mediaDevices.enumerateDevices();
+   devs=d.map(x=>x.kind).filter((v,i,a)=>a.indexOf(v)===i).join(', ');}catch(e){}
+ $('devV').innerHTML=`بطارية <b>${S.battery==null?'—':S.battery+'%'+(S.charging?' (بيتشحن)':'')}</b>\nشاشة <b>${screen.width}×${screen.height}</b> · أنوية <b>${navigator.hardwareConcurrency||'—'}</b> · رام تقريبي <b>${navigator.deviceMemory?navigator.deviceMemory+'GB':'—'}</b>\nتخزين المتصفح <b>${store}</b> · أجهزة صوت/صورة <b>${devs}</b>\nاهتزاز <b>${navigator.vibrate?'موجود':'غير موجود'}</b> · تعرف صوتي <b>${(window.SpeechRecognition||window.webkitSpeechRecognition)?'موجود':'مش موجود (من غير Google Apps غالبًا)'}</b>`;
+}
+window.addEventListener('online',()=>{S.online=true;log('online');renderLoc();});
+window.addEventListener('offline',()=>{S.online=false;log('offline');renderLoc();});
+
+/* لمس */
+document.addEventListener('pointerdown',e=>{S.touches++;log('touch',e.clientX+','+e.clientY);});
+face.onclick=()=>{
+ if(S.sleeping){wakeUp();return;}
+ setEmotion('love');speak('love');setTimeout(()=>setEmotion('awake','أنا معاك يا عبدالسلام'),3600);
+};
+
+/* كلام: تعرف صوتي لو موجود */
+$('talk').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){statusEl.textContent='التعرف الصوتي مش شغال في المتصفح ده — ده شغل التطبيق الأصلي';log('speech-recognition','unavailable');return;}
+ const r=new SR();r.lang='ar-EG';$('talk').classList.add('on');statusEl.textContent='سامعاك… اتكلم';
+ r.onresult=ev=>{const t=ev.results[0][0].transcript;log('heard',t);
+   if(/نام|نوم/.test(t))sleep();
+   else if(/بحبك/.test(t)){setEmotion('love');speak('love');}
+   else if(/ازيك|عامل/.test(t)){setEmotion('happy');speak('fine');}
+   else if(/شايفاني|شايفة/.test(t)){setEmotion('happy');speak('seen',S.presence?'أيوه شايفة حركة قدامي':'مش شايفة حد قدامي دلوقتي');}
+   else{setEmotion('thinking');speak('thinking');}};
+ r.onerror=r.onend=()=>$('talk').classList.remove('on');
+ r.start();
+};
+
+/* لقطة عند الطلب بس */
+$('shot').onclick=()=>{
+ const v=$('cam');if(!v.videoWidth){statusEl.textContent='الكاميرا لسه ما اشتغلتش';return;}
+ const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+ c.getContext('2d').drawImage(v,0,0);
+ const img=$('snap');img.src=c.toDataURL('image/jpeg',.85);img.style.display='block';
+ log('snapshot',c.width+'x'+c.height);statusEl.textContent='خدت لقطة يا عبدالسلام';
+};
+
+/* نوم حقيقي: قفل الكاميرا والمايك */
+function sleep(){
+ S.sleeping=true;document.body.classList.add('sleeping');
+ if(S.stream)S.stream.getTracks().forEach(t=>t.stop());
+ $('rec').style.visibility='hidden';S.started=false;$('start').classList.remove('on');
+ setEmotion('sleeping');speak('sleeping');log('sleep','camera+mic off');
+}
+function wakeUp(){S.sleeping=false;document.body.classList.remove('sleeping');setEmotion('awake');speak('awake');log('wake');}
+$('sleepBtn').onclick=()=>S.sleeping?wakeUp():sleep();
+$('start').onclick=startSensors;
+$('dashBtn').onclick=()=>$('dash').classList.toggle('open');
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+$('exportBtn').onclick=()=>{
+ const blob=new Blob([JSON.stringify({device:'SM-T505',exported:new Date().toISOString(),state:S,events:S.events},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='selena-sensors.json';a.click();
+};
+
+/* وصلة السيرفر الاختيارية: ?ws=wss://... — أحداث طالعة، نية نازلة */
+function connectWS(){
+ const url=new URLSearchParams(location.search).get('ws');if(!url)return;
+ try{ws=new WebSocket(url);}catch(e){log('ws-error',e.message);return;}
+ ws.onopen=()=>{log('ws','connected');
+   setInterval(()=>{if(ws.readyState===1)ws.send(JSON.stringify({type:'telemetry',device:'tab-a7',
+     battery:S.battery,charging:S.charging,light:S.light,presence:S.presence,
+     motionPct:S.motionPct,rms:+S.rms.toFixed(3),alpha:S.alpha,beta:S.beta,gamma:S.gamma,
+     lat:S.lat,lon:S.lon,emotion:S.emotion,sleeping:S.sleeping}));},2000);};
+ ws.onmessage=m=>{try{const c=JSON.parse(m.data);log('command',c.type);
+   if(c.type==='emotion')setEmotion(c.value,c.msg);
+   else if(c.type==='speak')speak(c.clip||'hello',c.text);
+   else if(c.type==='sleep')sleep();
+   else if(c.type==='wake')wakeUp();
+   else if(c.type==='vibrate'&&navigator.vibrate)navigator.vibrate(c.ms||200);
+ }catch(e){}};
+ ws.onclose=()=>log('ws','closed');
+}
+
+function tick(){$('clock').textContent=new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});}
+tick();setInterval(tick,20000);
+if(navigator.getBattery)navigator.getBattery().then(b=>{const up=()=>$('batt').textContent=(b.charging?'⚡ ':'🔋 ')+Math.round(b.level*100)+'%';up();b.onlevelchange=b.onchargingchange=up;});
+renderDevice();renderLoc();
+log('ready','prototype loaded');
+</script></body></html>

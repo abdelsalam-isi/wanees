@@ -1,0 +1,137 @@
+TIMEOUT com.openminis.app.provider.AnthropicProviderTest
+PASS com.openminis.app.provider.EmptyKeyRefreshTest OK (6 tests)
+TIMEOUT com.openminis.app.provider.GeminiProviderTest
+PASS com.openminis.app.provider.ImageEditRoutingMatrixTest OK (9 tests)
+TIMEOUT com.openminis.app.provider.MistralReasoningFieldTest
+PASS com.openminis.app.provider.ModelReleaseIndexTest OK (10 tests)
+TIMEOUT com.openminis.app.provider.OpenAIEditImageTest
+TIMEOUT com.openminis.app.provider.OpenAIProviderTest
+TIMEOUT com.openminis.app.provider.OpenRouterCacheControlTest
+TIMEOUT com.openminis.app.provider.ResponsesApiFinishedTest
+PASS com.openminis.app.provider.ResponsesCallIdDeduplicationTest OK (1 test)
+TIMEOUT com.openminis.app.provider.ResponsesIncompletePartialTest
+TIMEOUT com.openminis.app.provider.ResponsesTopLevelImageTest
+TIMEOUT com.openminis.app.provider.StreamDropNoFinishTest
+PASS com.openminis.app.provider.ThinkPrefixStreamParserTest OK (17 tests)
+TIMEOUT com.openminis.app.provider.ThinkingRulesRegressionTest
+PASS com.openminis.app.provider.ThinkingWireGeminiAnthropicSnapshotTest OK (1 test)
+TIMEOUT com.openminis.app.provider.ThinkingWireGoldenSnapshotTest
+PASS com.openminis.app.provider.ToolResultImageSerializationTest OK (7 tests)
+FAIL com.openminis.app.provider.XAIDynamicCatalogTest Tests run: 6,  Failures: 4
+PASS com.openminis.app.provider.XAIPriorityProcessingTest OK (7 tests)
+PASS com.openminis.app.provider.thinking.ThinkingRuleCustomMergeTest OK (4 tests)
+PASS com.openminis.app.provider.thinking.XAIEmptyEffortTiersTest OK (9 tests)
+PASS com.openminis.app.provider.voice.OpenRouterVoiceRoutingTest OK (6 tests)
+PASS io.github.nanomuse.account.AccountScopeRulesTest OK (14 tests)
+PASS io.github.nanomuse.avatar.AvatarExportTest OK (3 tests)
+PASS io.github.nanomuse.avatar.AvatarFlowTest OK (6 tests)
+PASS io.github.nanomuse.avatar.AvatarStudioTest OK (10 tests)
+PASS io.github.nanomuse.avatar.EmojiLookTest OK (7 tests)
+TIMEOUT io.github.nanomuse.avatar.ImageModelRequestsTest
+PASS io.github.nanomuse.avatar.OwnClipTest OK (21 tests)
+PASS io.github.nanomuse.backup.BackupChatsWithoutFilesTest OK (2 tests)
+FAIL io.github.nanomuse.backup.BackupResumeIntegrationTest Tests run: 4,  Failures: 2
+FAIL io.github.nanomuse.backup.ExportResumeTest Tests run: 7,  Failures: 7
+FAIL io.github.nanomuse.backup.RestoreRecoveryIntegrationTest Tests run: 3,  Failures: 1
+FAIL io.github.nanomuse.backup.RestoreRecoveryTest Tests run: 7,  Failures: 7
+PASS io.github.nanomuse.chat.AssistantBubbleGroupingTest OK (4 tests)
+PASS io.github.nanomuse.chat.ChatScrollFollowConnectionTest OK (8 tests)
+PASS io.github.nanomuse.chat.CheckpointReplayTest OK (7 tests)
+PASS io.github.nanomuse.chat.CollapsedUnreadGroupTest OK (3 tests)
+PASS io.github.nanomuse.chat.CompactHistoryPairingTest OK (2 tests)
+PASS io.github.nanomuse.chat.CompactHistoryTest OK (12 tests)
+PASS io.github.nanomuse.chat.CompactSummaryBudgetTest OK (8 tests)
+PASS io.github.nanomuse.chat.CompactSummaryTest OK (13 tests)
+PASS io.github.nanomuse.chat.ContextBudgetTest OK (4 tests)
+PASS io.github.nanomuse.chat.ContextCalibrationStoreTest OK (3 tests)
+PASS io.github.nanomuse.chat.ContextErrorsTest OK (5 tests)
+PASS io.github.nanomuse.chat.ContextEstimateTest OK (12 tests)
+PASS io.github.nanomuse.chat.ContextMaintenanceTest OK (11 tests)
+PASS io.github.nanomuse.chat.ContextRecoveryTest OK (5 tests)
+PASS io.github.nanomuse.chat.ContextToolSequenceTest OK (2 tests)
+PASS io.github.nanomuse.chat.ContextTurnsTest OK (6 tests)
+PASS io.github.nanomuse.chat.ContextUsageMeterTest OK (6 tests)
+PASS io.github.nanomuse.chat.InterruptedReplyTest OK (4 tests)
+PASS io.github.nanomuse.chat.LiveModelOutputTest OK (1 test)
+PASS io.github.nanomuse.chat.PromptCacheLayoutTest OK (3 tests)
+PASS io.github.nanomuse.chat.PromptDietTest OK (4 tests)
+PASS io.github.nanomuse.chat.ReplyPresenceTest OK (3 tests)
+PASS io.github.nanomuse.chat.ScreenshotBudgetTest OK (5 tests)
+TIMEOUT io.github.nanomuse.chat.StreamCompletionTest
+PASS io.github.nanomuse.chat.TurnReplyTest OK (4 tests)
+PASS io.github.nanomuse.chat.UnreadRepliesTest OK (6 tests)
+PASS io.github.nanomuse.chat.UnreadTrackerIntegrationTest OK (4 tests)
+PASS io.github.nanomuse.chat.VisionFamiliesTest OK (2 tests)
+PASS io.github.nanomuse.community.NudgesPolicyTest OK (10 tests)
+PASS io.github.nanomuse.community.StarGateTest OK (10 tests)
+PASS io.github.nanomuse.community.UpdateCheckTest OK (4 tests)
+FAIL io.github.nanomuse.connectors.McpOAuthTokensTest Tests run: 5,  Failures: 1
+PASS io.github.nanomuse.debug.LLMRequestLogTest OK (4 tests)
+FAIL io.github.nanomuse.deeplink.OwnSchemeTest Tests run: 4,  Failures: 2
+PASS io.github.nanomuse.feed.FeedDedupeTest OK (4 tests)
+PASS io.github.nanomuse.feed.FeedOrderTest OK (3 tests)
+PASS io.github.nanomuse.feed.FeedWriteCapacityTest OK (4 tests)
+PASS io.github.nanomuse.guard.AccessAuthenticationTest OK (2 tests)
+PASS io.github.nanomuse.guard.AccessLeaseTest OK (6 tests)
+PASS io.github.nanomuse.guard.BrowserGuardTest OK (5 tests)
+PASS io.github.nanomuse.guard.CrashDiagnosticsAccessTest OK (2 tests)
+PASS io.github.nanomuse.guard.NativeAccessTest OK (4 tests)
+PASS io.github.nanomuse.guard.RiskGateEventsTest OK (4 tests)
+PASS io.github.nanomuse.guard.RiskGateTest OK (5 tests)
+PASS io.github.nanomuse.guard.SessionAccessVisibilityTest OK (3 tests)
+PASS io.github.nanomuse.guard.SessionLocksTest OK (5 tests)
+PASS io.github.nanomuse.guard.SessionProtectionReviewTest OK (7 tests)
+PASS io.github.nanomuse.guard.ShellGuardTest OK (19 tests)
+PASS io.github.nanomuse.guard.TapWordsTest OK (10 tests)
+PASS io.github.nanomuse.hands.HandsActionTest OK (12 tests)
+PASS io.github.nanomuse.hands.HandsLoopWatchTest OK (8 tests)
+PASS io.github.nanomuse.hands.HandsRunMemoryTest OK (5 tests)
+PASS io.github.nanomuse.hands.HandsScrollTest OK (3 tests)
+PASS io.github.nanomuse.hands.HandsTracesTest OK (4 tests)
+PASS io.github.nanomuse.hub.ComputerCardsTest OK (2 tests)
+PASS io.github.nanomuse.hub.DeviceConversationsTest OK (7 tests)
+PASS io.github.nanomuse.hub.HeadlessTurnTest OK (16 tests)
+PASS io.github.nanomuse.hub.HubClientTest OK (4 tests)
+PASS io.github.nanomuse.hub.HubTasksTest OK (7 tests)
+PASS io.github.nanomuse.hub.PersistentTurnsTest OK (4 tests)
+FAIL io.github.nanomuse.hub.RemoteTaskSocketTest Tests run: 5,  Failures: 5
+PASS io.github.nanomuse.library.LibraryIndexTest OK (3 tests)
+PASS io.github.nanomuse.media.MediaTest OK (10 tests)
+TIMEOUT io.github.nanomuse.models.AnthropicApiKeyRequestTest
+PASS io.github.nanomuse.models.ChatLeavesTest OK (5 tests)
+PASS io.github.nanomuse.models.MainChatFollowTest OK (6 tests)
+PASS io.github.nanomuse.models.PickerListTest OK (16 tests)
+TIMEOUT io.github.nanomuse.models.QwenThinkingTest
+PASS io.github.nanomuse.models.SlotOrderTest OK (12 tests)
+PASS io.github.nanomuse.net.LanOnlyTest OK (4 tests)
+PASS io.github.nanomuse.net.ModelBlipTest OK (4 tests)
+FAIL io.github.nanomuse.net.OwnProviderProxyTest Tests run: 8,  Failures: 2
+PASS io.github.nanomuse.net.ProviderReachTest OK (7 tests)
+PASS io.github.nanomuse.oauth.CallbackUrlParserTest OK (9 tests)
+FAIL io.github.nanomuse.oauth.LoopbackCallbackTest Tests run: 5,  Failures: 1
+PASS io.github.nanomuse.onboarding.FirstConversationTest OK (6 tests)
+PASS io.github.nanomuse.onboarding.FirstRunSetupTest OK (7 tests)
+PASS io.github.nanomuse.reach.ReachTest OK (2 tests)
+PASS io.github.nanomuse.reach.RemoteApprovalKeyTest OK (3 tests)
+PASS io.github.nanomuse.skills.BundledSkillsTest OK (2 tests)
+PASS io.github.nanomuse.skills.SkillDocumentsTest OK (17 tests)
+FAIL io.github.nanomuse.speech.DashScopeVoiceProviderTest Tests run: 16,  Failures: 12
+PASS io.github.nanomuse.speech.ProviderSpeechCancelTest OK (3 tests)
+PASS io.github.nanomuse.speech.ProviderSpeechTerminalTest OK (7 tests)
+PASS io.github.nanomuse.speech.SystemSpeechPipeOwnershipTest OK (3 tests)
+PASS io.github.nanomuse.speech.SystemSpeechRecognizerFallbackTest OK (6 tests)
+PASS io.github.nanomuse.speech.VoiceActivityRecorderReleaseTest OK (5 tests)
+PASS io.github.nanomuse.sync.AccountScopeTest OK (8 tests)
+PASS io.github.nanomuse.sync.DeviceMentionMenuTest OK (4 tests)
+PASS io.github.nanomuse.sync.DeviceMentionTest OK (6 tests)
+TIMEOUT io.github.nanomuse.sync.RelaySyncApiTest
+PASS io.github.nanomuse.sync.RemoteChatBridgeTest OK (4 tests)
+PASS io.github.nanomuse.sync.RemoteDeviceRouteTest OK (4 tests)
+PASS io.github.nanomuse.sync.RemoteDeviceTaskTest OK (6 tests)
+PASS io.github.nanomuse.sync.RemoteTaskApprovalsTest OK (3 tests)
+PASS io.github.nanomuse.sync.RemoteTaskReplyTest OK (3 tests)
+PASS io.github.nanomuse.sync.SyncEngineTest OK (26 tests)
+PASS io.github.nanomuse.sync.TranscriptTest OK (6 tests)
+PASS io.github.nanomuse.ui.chat.ChatBackgroundTest OK (2 tests)
+PASS io.github.nanomuse.ui.feedback.TurnFeedbackTest OK (5 tests)
+PASS io.github.nanomuse.ui.guard.PreviewLinesTest OK (6 tests)

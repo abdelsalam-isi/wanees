@@ -1,0 +1,6 @@
+io.github.nanomuse.backup.BackupChatsWithoutFilesTest
+io.github.nanomuse.backup.BackupResumeIntegrationTest
+io.github.nanomuse.backup.ExportResumeTest
+io.github.nanomuse.backup.RestoreRecoveryIntegrationTest
+io.github.nanomuse.backup.RestoreRecoveryTest
+io.github.nanomuse.deeplink.OwnSchemeTest

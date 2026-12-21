@@ -1,0 +1,1017 @@
+{
+ "execution_model": "cloud",
+ "execution_note_ar": "كل التنفيذ بيحصل على سيرفر ونيس. الموبايل بيعرض النتايج وبينفذ بس قدرات الجهاز نفسه (زي الرسايل والمنبهات) لما السحابة تطلب وبموافقة المستخدم.",
+ "capabilities": [
+  {
+   "description_ar": "يجيب أسماء وأرقام جهات الاتصال من الموبايل",
+   "gated": false,
+   "id": "contacts.list",
+   "name_ar": "قائمة جهات الاتصال",
+   "params": [
+    {
+     "name": "limit",
+     "required": false,
+     "type": "int"
+    }
+   ],
+   "permission": "android.permission.READ_CONTACTS",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يدور على جهة اتصال بالاسم أو برقم التليفون",
+   "gated": false,
+   "id": "contacts.search",
+   "name_ar": "بحث في جهات الاتصال",
+   "params": [
+    {
+     "name": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "limit",
+     "required": false,
+     "type": "int"
+    }
+   ],
+   "permission": "android.permission.READ_CONTACTS",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يضيف جهة اتصال جديدة بالاسم ورقم التليفون",
+   "gated": true,
+   "id": "contacts.create",
+   "name_ar": "إضافة جهة اتصال",
+   "params": [
+    {
+     "name": "name",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "phone",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "email",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "permission": "android.permission.WRITE_CONTACTS",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يجيب أحداث التقويم الجاية في عدد الأيام المطلوب",
+   "gated": false,
+   "id": "calendar.list",
+   "name_ar": "أحداث التقويم",
+   "params": [
+    {
+     "name": "days_ahead",
+     "required": false,
+     "type": "int"
+    }
+   ],
+   "permission": "android.permission.READ_CALENDAR",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يضيف حدث جديد للتقويم بوقت بداية ونهاية",
+   "gated": true,
+   "id": "calendar.create",
+   "name_ar": "إضافة حدث للتقويم",
+   "params": [
+    {
+     "name": "title",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "location",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "permission": "android.permission.WRITE_CALENDAR",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يظبط منبه في ساعة الموبايل بالساعة والدقيقة",
+   "gated": true,
+   "id": "alarms.set",
+   "name_ar": "ظبط منبه",
+   "params": [
+    {
+     "name": "hour",
+     "required": true,
+     "type": "int"
+    },
+    {
+     "name": "minute",
+     "required": true,
+     "type": "int"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "permission": "com.android.alarm.permission.SET_ALARM",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يقول أقرب منبه جاي على الموبايل وميعاده",
+   "gated": false,
+   "id": "alarms.next",
+   "name_ar": "أقرب منبه",
+   "params": [],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يجيب موقع الموبايل الحالي بالإحداثيات",
+   "gated": false,
+   "id": "location.get",
+   "name_ar": "الموقع الحالي",
+   "params": [],
+   "permission": "android.permission.ACCESS_FINE_LOCATION",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يقرأ الإشعارات اللي ظاهرة على الموبايل دلوقتي",
+   "gated": false,
+   "id": "notifications.list",
+   "name_ar": "الإشعارات الحالية",
+   "params": [
+    {
+     "name": "limit",
+     "required": false,
+     "type": "int"
+    }
+   ],
+   "permission": "none",
+   "special_access": "notification_listener",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يبعت إشعار يظهر على شاشة الموبايل",
+   "gated": false,
+   "id": "notifications.post",
+   "name_ar": "إرسال إشعار للموبايل",
+   "params": [
+    {
+     "name": "text",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "title",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "permission": "android.permission.POST_NOTIFICATIONS",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يقرأ رسايل SMS اللي على الموبايل",
+   "gated": false,
+   "id": "sms.list",
+   "name_ar": "قراءة الرسايل",
+   "params": [
+    {
+     "name": "box",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "limit",
+     "required": false,
+     "type": "int"
+    }
+   ],
+   "permission": "android.permission.READ_SMS",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يبعت رسالة SMS لرقم تليفون",
+   "gated": true,
+   "id": "sms.send",
+   "name_ar": "إرسال رسالة SMS",
+   "params": [
+    {
+     "name": "to",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "text",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "permission": "android.permission.SEND_SMS",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يجيب آخر مكالمات من سجل الموبايل",
+   "gated": false,
+   "id": "calls.log",
+   "name_ar": "سجل المكالمات",
+   "params": [
+    {
+     "name": "limit",
+     "required": false,
+     "type": "int"
+    }
+   ],
+   "permission": "android.permission.READ_CALL_LOG",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يبدأ مكالمة تليفون لرقم معين",
+   "gated": true,
+   "id": "calls.dial",
+   "name_ar": "اتصال برقم",
+   "params": [
+    {
+     "name": "number",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "permission": "android.permission.CALL_PHONE",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يجيب الصور أو الفيديوهات أو الصوتيات اللي على الموبايل",
+   "gated": false,
+   "id": "media.list",
+   "name_ar": "قائمة الوسائط",
+   "params": [
+    {
+     "name": "type",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "limit",
+     "required": false,
+     "type": "int"
+    }
+   ],
+   "permission": "android.permission.READ_MEDIA_IMAGES",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يجيب التطبيقات اللي تقدر تتفتح على الموبايل",
+   "gated": false,
+   "id": "apps.list",
+   "name_ar": "قائمة التطبيقات",
+   "params": [],
+   "permission": "android.permission.QUERY_ALL_PACKAGES",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يفتح تطبيق بالاسم على الموبايل",
+   "gated": true,
+   "id": "apps.launch",
+   "name_ar": "فتح تطبيق",
+   "params": [
+    {
+     "name": "name",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "permission": "android.permission.QUERY_ALL_PACKAGES",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يقول البطارية والشبكة ونوع الموبايل والمساحة الفاضية",
+   "gated": false,
+   "id": "device.info",
+   "name_ar": "حالة الموبايل",
+   "params": [],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يقرأ النص اللي في حافظة الموبايل",
+   "gated": false,
+   "id": "clipboard.get",
+   "name_ar": "قراءة الحافظة",
+   "params": [],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يحط نص في حافظة الموبايل عشان يتلصق بعدين",
+   "gated": false,
+   "id": "clipboard.set",
+   "name_ar": "نسخ نص للحافظة",
+   "params": [
+    {
+     "name": "text",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يقول أكتر تطبيقات استخدمتها في آخر يوم ووقت كل واحد",
+   "gated": false,
+   "id": "usage.stats",
+   "name_ar": "إحصائيات الاستخدام",
+   "params": [],
+   "permission": "android.permission.PACKAGE_USAGE_STATS",
+   "special_access": "usage_stats",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يشغل فلاش الكاميرا أو يطفيه",
+   "gated": false,
+   "id": "flashlight.set",
+   "name_ar": "الفلاش",
+   "params": [
+    {
+     "name": "on",
+     "required": true,
+     "type": "bool"
+    }
+   ],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يخلي الموبايل يهتز لمدة قصيرة",
+   "gated": false,
+   "id": "vibrate",
+   "name_ar": "اهتزاز الموبايل",
+   "params": [
+    {
+     "name": "duration_ms",
+     "required": false,
+     "type": "int"
+    }
+   ],
+   "permission": "android.permission.VIBRATE",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يصحي شاشة الموبايل وينورها",
+   "gated": false,
+   "id": "screen.wake",
+   "name_ar": "إيقاظ الشاشة",
+   "params": [],
+   "permission": "android.permission.WAKE_LOCK",
+   "execution": "device"
+  },
+  {
+   "description_ar": "ياخد صورة للي ظاهر على شاشة الموبايل دلوقتي",
+   "gated": true,
+   "id": "screen.capture",
+   "name_ar": "تصوير الشاشة",
+   "params": [],
+   "permission": "none",
+   "special_access": "accessibility",
+   "execution": "device"
+  },
+  {
+   "description_ar": "ينطق نص بصوت مسموع من سماعة الموبايل",
+   "gated": false,
+   "id": "tts.speak",
+   "name_ar": "النطق بصوت",
+   "params": [
+    {
+     "name": "text",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يلتقط صورة بالكاميرا الخلفية ويحفظها ويرجعها",
+   "gated": true,
+   "id": "camera.capture",
+   "name_ar": "تصوير بالكاميرا",
+   "params": [],
+   "permission": "android.permission.CAMERA",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يفتح رابط في التطبيق المناسب على الموبايل",
+   "gated": true,
+   "id": "open.url",
+   "name_ar": "فتح رابط",
+   "params": [
+    {
+     "name": "url",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يفتح شاشة معينة جوه تطبيق وانيس بالاسم",
+   "gated": false,
+   "id": "screen.open",
+   "name_ar": "فتح شاشة في وانيس",
+   "params": [
+    {
+     "name": "screen_id",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يفتح محادثة جديدة فاضية مع وانيس",
+   "gated": false,
+   "id": "chat.new",
+   "name_ar": "محادثة جديدة",
+   "params": [],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يفتح محادثة جديدة ويشغل الإدخال الصوتي",
+   "gated": false,
+   "id": "chat.voice",
+   "name_ar": "محادثة صوتية",
+   "params": [],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يفتح محادثة جديدة ويجهز الكاميرا للإرفاق",
+   "gated": false,
+   "id": "chat.camera",
+   "name_ar": "محادثة بالكاميرا",
+   "params": [],
+   "permission": "none",
+   "execution": "device"
+  },
+  {
+   "description_ar": "يعرض الملفات والمجلدات في مساحة ملفات وانيس على الموبايل",
+   "gated": false,
+   "id": "files.list",
+   "name_ar": "ملفات وانيس",
+   "params": [
+    {
+     "name": "path",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "permission": "none",
+   "execution": "server"
+  },
+  {
+   "description_ar": "يقرأ ملف نصي من ملفات وانيس على الموبايل",
+   "gated": false,
+   "id": "files.read",
+   "name_ar": "قراءة ملف",
+   "params": [
+    {
+     "name": "path",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "permission": "none",
+   "execution": "server"
+  },
+  {
+   "description_ar": "يكتب ملف نصي في ملفات وانيس على الموبايل",
+   "gated": true,
+   "id": "files.write",
+   "name_ar": "كتابة ملف",
+   "params": [
+    {
+     "name": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "text",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "permission": "none",
+   "execution": "server"
+  },
+  {
+   "id": "browser.read",
+   "name_ar": "تصفح وقراءة الصفحات",
+   "description_ar": "يفتح صفحة ويقرأ نصها أو يصورها أو يجيب روابطها من متصفح الموبايل من غير ما يغير فيها",
+   "params": [
+    {
+     "name": "action",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "url",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "selector",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "tab_id",
+     "type": "int",
+     "required": false
+    }
+   ],
+   "permission": "none",
+   "gated": false,
+   "execution": "device"
+  },
+  {
+   "id": "browser.act",
+   "name_ar": "التفاعل مع الصفحات",
+   "description_ar": "يضغط ويكتب وينفذ أفعال بتغير الصفحة في متصفح الموبايل بعد موافقتك",
+   "params": [
+    {
+     "name": "action",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "url",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "selector",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "script",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "tab_id",
+     "type": "int",
+     "required": false
+    }
+   ],
+   "permission": "none",
+   "gated": true,
+   "execution": "device"
+  },
+  {
+   "id": "screen.act",
+   "name_ar": "التحكم في الشاشة",
+   "description_ar": "يلمس ويسحب ويكتب ويقرأ اللي على شاشة الموبايل خطوة بخطوة بعد موافقتك وبشرط إن التحكم في الجهاز شغال",
+   "params": [
+    {
+     "name": "kind",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "x",
+     "type": "int",
+     "required": false
+    },
+    {
+     "name": "y",
+     "type": "int",
+     "required": false
+    },
+    {
+     "name": "x2",
+     "type": "int",
+     "required": false
+    },
+    {
+     "name": "y2",
+     "type": "int",
+     "required": false
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "duration_ms",
+     "type": "int",
+     "required": false
+    }
+   ],
+   "permission": "none",
+   "special_access": "accessibility",
+   "gated": true,
+   "execution": "device"
+  }
+ ],
+ "screens": [
+  {
+   "deep_link": "wanees://screen/home",
+   "id": "home",
+   "main_actions": [
+    "chat.send",
+    "chat.stop",
+    "chat.voice",
+    "chat.attach",
+    "chat.new",
+    "chat.slash",
+    "chat.retry_tool",
+    "chat.clear",
+    "chat.model_pick",
+    "chat.open_files"
+   ],
+   "name_ar": "الرئيسية",
+   "purpose_ar": "الشات الرئيسي مع وانيس",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/feed",
+   "id": "feed",
+   "main_actions": [
+    "feed.open_post",
+    "feed.refresh",
+    "feed.like",
+    "feed.save",
+    "feed.open_link"
+   ],
+   "name_ar": "الخلاصة",
+   "purpose_ar": "منشورات وملخصات بيجهزها وانيس",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/ideas",
+   "id": "ideas",
+   "main_actions": [
+    "ideas.open",
+    "ideas.use",
+    "ideas.refresh"
+   ],
+   "name_ar": "الأفكار",
+   "purpose_ar": "أفكار واقتراحات من وانيس",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/goals",
+   "id": "goals",
+   "main_actions": [
+    "goals.add",
+    "goals.open",
+    "goals.start",
+    "goals.discuss",
+    "goals.delete"
+   ],
+   "name_ar": "الأهداف",
+   "purpose_ar": "أهدافك وتقدمك فيها",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/library",
+   "id": "library",
+   "main_actions": [
+    "library.open",
+    "library.search"
+   ],
+   "name_ar": "المكتبة",
+   "purpose_ar": "ملفات ومحتوى محفوظ",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/chats",
+   "id": "chats",
+   "main_actions": [
+    "chats.open",
+    "chats.search",
+    "chats.bulk_export",
+    "chats.bulk_delete"
+   ],
+   "name_ar": "كل المحادثات",
+   "purpose_ar": "كل محادثاتك مع وانيس",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/sessions",
+   "id": "sessions",
+   "main_actions": [
+    "sessions.open",
+    "sessions.delete",
+    "sessions.rename",
+    "sessions.export"
+   ],
+   "name_ar": "الجلسات",
+   "purpose_ar": "جلسات الشات وملفاتها",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/settings",
+   "id": "settings",
+   "main_actions": [
+    "settings.open_section",
+    "settings.check_update",
+    "settings.feedback"
+   ],
+   "name_ar": "الإعدادات",
+   "purpose_ar": "إعدادات التطبيق كله",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/models",
+   "id": "models",
+   "main_actions": [
+    "models.pick",
+    "models.cloud_switch",
+    "models.test"
+   ],
+   "name_ar": "النماذج",
+   "purpose_ar": "اختيار نموذج الذكاء الاصطناعي",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/providers",
+   "id": "providers",
+   "main_actions": [
+    "providers.add",
+    "providers.open",
+    "providers.edit",
+    "providers.delete"
+   ],
+   "name_ar": "مزودو النماذج",
+   "purpose_ar": "مفاتيح النماذج الخاصة بيك",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/account",
+   "id": "account",
+   "main_actions": [
+    "account.sign_out",
+    "account.sessions",
+    "account.invite",
+    "account.devices",
+    "account.forget_device"
+   ],
+   "name_ar": "الحساب",
+   "purpose_ar": "حسابك في سحابة وانيس واستهلاكك",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/signin",
+   "id": "signin",
+   "main_actions": [
+    "signin.send_code",
+    "signin.verify",
+    "signin.retry_server",
+    "signin.change_server"
+   ],
+   "name_ar": "تسجيل الدخول",
+   "purpose_ar": "الدخول بالإيميل وكود التأكيد",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/hands",
+   "id": "hands",
+   "main_actions": [
+    "hands.toggle",
+    "hands.permissions",
+    "hands.stop"
+   ],
+   "name_ar": "التحكم في الجهاز",
+   "purpose_ar": "إيدين وانيس على الموبايل والأذونات",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/computers",
+   "id": "computers",
+   "main_actions": [
+    "computers.open",
+    "computers.task",
+    "computers.stop_task"
+   ],
+   "name_ar": "أجهزتي",
+   "purpose_ar": "أجهزتك التانية المتصلة بوانيس",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/connectors",
+   "id": "connectors",
+   "main_actions": [
+    "connectors.connect",
+    "connectors.open",
+    "connectors.disconnect"
+   ],
+   "name_ar": "الموصلات",
+   "purpose_ar": "ربط خدمات خارجية بوانيس",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/coding",
+   "id": "coding",
+   "main_actions": [
+    "coding.open_project",
+    "coding.stop"
+   ],
+   "name_ar": "البرمجة",
+   "purpose_ar": "شغل برمجة بمساعدة وانيس",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/avatar",
+   "id": "avatar",
+   "main_actions": [
+    "avatar.create",
+    "avatar.pick",
+    "avatar.reset"
+   ],
+   "name_ar": "استوديو الصورة",
+   "purpose_ar": "صورة وشكل وانيس",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/profile",
+   "id": "profile",
+   "main_actions": [
+    "profile.edit_name",
+    "profile.edit_soul",
+    "profile.language"
+   ],
+   "name_ar": "شخصية وانيس",
+   "purpose_ar": "اسم وانيس وشخصيته",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/files",
+   "id": "files",
+   "main_actions": [
+    "files.open",
+    "files.share",
+    "files.delete",
+    "files.copy_path",
+    "files.add_to_home"
+   ],
+   "name_ar": "الملفات",
+   "purpose_ar": "ملفات مساحة شغل وانيس",
+   "description_ar": "تصفح ملفات مساحة العمل على السيرفر",
+   "execution": "server"
+  },
+  {
+   "deep_link": "wanees://screen/terminal",
+   "id": "terminal",
+   "main_actions": [
+    "terminal.run",
+    "terminal.stop",
+    "terminal.clear"
+   ],
+   "name_ar": "الطرفية",
+   "purpose_ar": "طرفية لينكس على الموبايل",
+   "description_ar": "ترمينال سطر أوامر بيشتغل على سيرفر ونيس، والموبايل بيعرض النتيجة بس",
+   "execution": "server"
+  },
+  {
+   "deep_link": "wanees://screen/memory",
+   "id": "memory",
+   "main_actions": [
+    "memory.open",
+    "memory.delete",
+    "memory.import"
+   ],
+   "name_ar": "الذاكرة",
+   "purpose_ar": "اللي وانيس فاكره عنك",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/skills",
+   "id": "skills",
+   "main_actions": [
+    "skills.open",
+    "skills.toggle",
+    "skills.delete",
+    "skills.install"
+   ],
+   "name_ar": "المهارات",
+   "purpose_ar": "مهارات وانيس الإضافية",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/mcp",
+   "id": "mcp",
+   "main_actions": [
+    "mcp.add",
+    "mcp.toggle",
+    "mcp.import",
+    "mcp.delete"
+   ],
+   "name_ar": "تكاملات MCP",
+   "purpose_ar": "أدوات خارجية بصيغة MCP",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/backup",
+   "id": "backup",
+   "main_actions": [
+    "backup.now",
+    "backup.restore",
+    "backup.share"
+   ],
+   "name_ar": "النسخ الاحتياطي",
+   "purpose_ar": "نسخ بياناتك احتياطيا واستعادتها",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/storage",
+   "id": "storage",
+   "main_actions": [
+    "storage.open",
+    "storage.rootfs_reset",
+    "storage.rootfs_restore"
+   ],
+   "name_ar": "التخزين",
+   "purpose_ar": "مساحة التخزين وملفات التطبيق",
+   "description_ar": "حالة مساحة العمل على السيرفر وحجمها والنسخ الاحتياطية بتاعتها",
+   "execution": "server"
+  },
+  {
+   "deep_link": "wanees://screen/network",
+   "id": "network",
+   "main_actions": [
+    "network.check"
+   ],
+   "name_ar": "الشبكة",
+   "purpose_ar": "حالة الشبكة والاتصال",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/media_models",
+   "id": "media_models",
+   "main_actions": [
+    "media_models.pick"
+   ],
+   "name_ar": "نماذج الصور والفيديو",
+   "purpose_ar": "نماذج توليد الصور والفيديو",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/data_controls",
+   "id": "data_controls",
+   "main_actions": [
+    "data_controls.toggle",
+    "data_controls.delete",
+    "data_controls.export"
+   ],
+   "name_ar": "التحكم في البيانات",
+   "purpose_ar": "بياناتك عند السيرفر وحذفها",
+   "execution": "device"
+  },
+  {
+   "deep_link": "wanees://screen/system_files",
+   "id": "system_files",
+   "main_actions": [
+    "system_files.open",
+    "system_files.edit"
+   ],
+   "name_ar": "ملفات النظام",
+   "purpose_ar": "ملفات نظام وانيس الداخلية",
+   "description_ar": "ملفات النظام في مساحة عمل السيرفر",
+   "execution": "server"
+  }
+ ],
+ "version": 2
+}

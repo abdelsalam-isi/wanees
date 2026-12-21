@@ -1,0 +1,27 @@
+# Canonical unit — lives in v1/systemd/ (persistent home). Installed to
+# /etc/systemd/system/ by ingress-watchdog.sh, which re-installs it after a
+# VM replacement wipes /etc. Do not edit the installed copy; edit this file.
+# Proxy is the unauthenticated egress IP (no credential stored anywhere).
+[Unit]
+Description=Wanees control dashboard loopback (127.0.0.1:3101)
+StartLimitIntervalSec=300
+StartLimitBurst=12
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/wanees-backend-kernel/v1
+ExecStart=/usr/bin/python3 -m dashboard.server
+Environment=PYTHONUNBUFFERED=1
+Environment=https_proxy=http://198.19.0.1:3128
+Environment=http_proxy=http://198.19.0.1:3128
+Environment=HTTPS_PROXY=http://198.19.0.1:3128
+Environment=HTTP_PROXY=http://198.19.0.1:3128
+Environment=NO_PROXY=localhost,127.0.0.1,::1
+StandardOutput=append:/home/hatch/workspace/wanees-backend-kernel/v1/data/dashboard-server.log
+StandardError=append:/home/hatch/workspace/wanees-backend-kernel/v1/data/dashboard-server.log
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

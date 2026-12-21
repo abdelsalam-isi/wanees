@@ -1,0 +1,28 @@
+# Canonical unit — lives in ~/workspace/wanees-relay/systemd/ (persistent
+# home). Installed to /etc/systemd/system/ by relay-watchdog.sh, which
+# re-installs it after a VM replacement wipes /etc. Do not edit the
+# installed copy; edit this file. Secrets live in relay.env (600), loaded
+# by run-relay.sh — no credential values in this unit.
+[Unit]
+Description=Wanees cloud relay (127.0.0.1:3201)
+StartLimitIntervalSec=300
+StartLimitBurst=12
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/wanees-relay
+ExecStart=/bin/bash /home/hatch/workspace/wanees-relay/run-relay.sh
+Environment=PYTHONUNBUFFERED=1
+Environment=https_proxy=http://198.19.0.1:3128
+Environment=http_proxy=http://198.19.0.1:3128
+Environment=HTTPS_PROXY=http://198.19.0.1:3128
+Environment=HTTP_PROXY=http://198.19.0.1:3128
+Environment=NO_PROXY=localhost,127.0.0.1
+StandardOutput=append:/home/hatch/workspace/wanees-relay/data/relay-server.log
+StandardError=append:/home/hatch/workspace/wanees-relay/data/relay-server.log
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

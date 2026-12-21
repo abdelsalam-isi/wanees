@@ -1,0 +1,15 @@
+// Wanees build environment: Gradle worker daemons connect over loopback TCP,
+// which this VM gates behind an approval card; the worker never connects back.
+// Run javac fully in-process. AGP flips fork/incremental after later-registered
+// configuration, so register this doFirst at init time: doFirst actions run in
+// reverse registration order, making this setter the last to run before the
+// compile action reads the options.
+allprojects {
+    tasks.withType(JavaCompile).configureEach {
+        doFirst {
+            options.fork = false
+            options.incremental = false
+            println "Wanees init: ${name} fork=${options.fork} incremental=${options.incremental}"
+        }
+    }
+}

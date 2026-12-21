@@ -1,0 +1,27 @@
+PASS com.openminis.app.sandbox.OffloadReplySweepTest OK (5 tests)
+PASS com.openminis.app.sandbox.SeccompFallbackPolicyTest OK (17 tests)
+PASS com.openminis.app.sandbox.TarExtractionTest OK (21 tests)
+PASS com.openminis.app.sandbox.TerminalSanitizerTest OK (27 tests)
+PASS com.openminis.app.sandbox.offload.OffloadArgsRepeatedValueTest OK (3 tests)
+PASS io.github.nanomuse.capabilities.WaneesCapabilitiesTest OK (9 tests)
+PASS io.github.nanomuse.chat.ContextTrimStoreTest OK (6 tests)
+PASS io.github.nanomuse.chat.ContextTrimmingTest OK (14 tests)
+PASS io.github.nanomuse.cloud.ClaudeSignInTest OK (3 tests)
+PASS io.github.nanomuse.cloud.ClientEventsTest OK (8 tests)
+FAIL io.github.nanomuse.cloud.CloudCapacityRefreshTest Tests run: 1,  Failures: 1
+PASS io.github.nanomuse.cloud.GuidanceTest OK (5 tests)
+FAIL io.github.nanomuse.cloud.ModelCapacityTest Tests run: 5,  Failures: 1
+FAIL io.github.nanomuse.cloud.NanoMuseCloudCancelTest Tests run: 4,  Failures: 4
+PASS io.github.nanomuse.cloud.NmStreamStatusTest OK (2 tests)
+PASS io.github.nanomuse.cloud.ProvenanceTest OK (8 tests)
+PASS io.github.nanomuse.cloud.ProviderCatalogueTest OK (8 tests)
+FAIL io.github.nanomuse.cloud.RelayAddressTest Tests run: 7,  Failures: 1
+PASS io.github.nanomuse.cloud.RelayRefusalTest OK (5 tests)
+PASS io.github.nanomuse.cloud.SignInIdentifierTest OK (5 tests)
+PASS io.github.nanomuse.cloud.WaneesRelayDiscoveryTest OK (7 tests)
+PASS io.github.nanomuse.i18n.NmStringsParityTest OK (6 tests)
+FAIL io.github.nanomuse.sandbox.FeedSandboxScopeTest Tests run: 4,  Failures: 1
+PASS io.github.nanomuse.sandbox.OffloadSocketNameTest OK (4 tests)
+PASS io.github.nanomuse.sandbox.SandboxPathsTest OK (3 tests)
+PASS io.github.nanomuse.sandbox.TerminalAnsiCarriageReturnTest OK (4 tests)
+PASS io.github.nanomuse.sandbox.TerminalCarriageReturnTest OK (5 tests)
