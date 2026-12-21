@@ -1,0 +1,8 @@
+.env
+.env.*
+*.key
+*.pem
+credentials*
+*secret*
+node_modules/
+*.muse-github-snapshot-sync.json
