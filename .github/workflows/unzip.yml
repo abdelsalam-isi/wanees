@@ -1,0 +1,21 @@
+name: unzip-showcase
+on:
+  workflow_dispatch:
+  push:
+    paths: ["wanees.part-02"]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat wanees.part-* > wanees.zip
+          unzip -o wanees.zip
+          rm wanees.zip wanees.part-* .github/workflows/unzip.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Publish full source" || true
+          git push
